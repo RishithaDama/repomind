@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+
+# Secrets and local config
+.env
+*.pem
+secrets/
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Local data
+data/
+*.log

@@ -63,6 +63,7 @@ def test_request_log_is_json(
     assert entry["request_id"] == "log-test"
     assert entry["status"] == 200
 
+
 def test_readyz_reports_a_missing_database(client: TestClient) -> None:
     response = client.get("/readyz")
     assert response.status_code == 503

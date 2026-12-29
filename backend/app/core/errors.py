@@ -25,6 +25,7 @@ class NotFoundError(AppError):
     status_code = 404
     code = "not_found"
 
+
 class ServiceUnavailableError(AppError):
     status_code = 503
     code = "service_unavailable"

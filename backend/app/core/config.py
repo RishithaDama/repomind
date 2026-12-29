@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     environment: Literal["development", "test", "production"] = "development"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
+    database_url: SecretStr
     github_app_id: int = Field(gt=0)
     github_app_private_key_path: Path
     github_webhook_secret: SecretStr = Field(min_length=32)

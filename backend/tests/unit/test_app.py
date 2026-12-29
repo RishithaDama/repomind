@@ -62,3 +62,9 @@ def test_request_log_is_json(
     entry = next(line for line in lines if line["event"] == "request")
     assert entry["request_id"] == "log-test"
     assert entry["status"] == 200
+
+def test_readyz_reports_a_missing_database(client: TestClient) -> None:
+    response = client.get("/readyz")
+    assert response.status_code == 503
+    assert response.json()["code"] == "service_unavailable"
+    assert client.get("/healthz").status_code == 200

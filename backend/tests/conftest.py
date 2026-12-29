@@ -17,6 +17,8 @@ def settings() -> Settings:
     return Settings(
         _env_file=None,
         environment="test",
+        # Nothing listens on port 1: unit tests must not need a database.
+        database_url=SecretStr("postgresql+asyncpg://nobody:nothing@127.0.0.1:1/none"),
         github_app_id=1,
         github_app_private_key_path=Path("/nonexistent.pem"),
         github_webhook_secret=SecretStr("x" * 32),
